@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { earrings, shoes, rings, dress, bag } from "./assets";
 import "./tokens.css";
+import "./SvaraBox.css";
 
 const FONT_CSS = `
   @font-face {

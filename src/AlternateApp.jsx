@@ -29,7 +29,10 @@ const resolveRouteFromPath = (path) => {
 function Navbar({ theme, toggleTheme, onOpenShop, onOpenCart, onNavigateHome, onNavigateAbout, currentPage }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [cartCount, setCartCount] = useState(() => Number(localStorage.getItem('svara-cart-count') || 0));
+  const [cartCount, setCartCount] = useState(() => {
+    if (typeof window === 'undefined') return 0;
+    return Number(localStorage.getItem('svara-cart-count') || 0);
+  });
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 50);
@@ -305,11 +308,18 @@ function Footer() {
 export default function AlternateApp() {
   const { JoinCard } = useJoin();
   const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'light';
     const saved = localStorage.getItem("svara-theme");
     return saved || "light";
   });
-  const [page, setPage] = useState(() => resolveRouteFromPath(window.location.pathname).page);
-  const [builderSection, setBuilderSection] = useState(() => resolveRouteFromPath(window.location.pathname).builderSection);
+  const [page, setPage] = useState(() => {
+    if (typeof window === 'undefined') return 'home';
+    return resolveRouteFromPath(window.location.pathname).page;
+  });
+  const [builderSection, setBuilderSection] = useState(() => {
+    if (typeof window === 'undefined') return null;
+    return resolveRouteFromPath(window.location.pathname).builderSection;
+  });
   const [sessionTimer, setSessionTimer] = useState({ active: false, timeLeft: 10 * 60 });
   const builderRef = useRef(null);
   const TIMER_SECONDS = 10 * 60;

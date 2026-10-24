@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './OutfitBuilder.css';
-import { CATEGORIES, emptyOutfit, isComplete } from './outfit/data';
+import { CATEGORIES, emptyOutfit, getItem, isComplete } from './outfit/data';
 import SelectionSection from './outfit/SelectionSection';
 import CompleteCard from './outfit/CompleteCard';
 import UpNextCard from './outfit/UpNextCard';
@@ -9,12 +9,21 @@ import CartSummary from './outfit/CartSummary';
 
 const NUM_OUTFITS = 1;
 
+// Matches product slugs stored in the database (see prisma/seed.ts).
+const slugify = (value) =>
+  String(value)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
 // Orchestrates the "Build Your Look" journey for a single outfit:
 // dress -> bag -> accessory -> shoes -> cart summary.
 export default function OutfitBuilder({ initialSection = 'dress', onExit, onTimerStateChange }) {
   const [outfits, setOutfits] = useState(() => [emptyOutfit()]);
   const [activeOutfit, setActiveOutfit] = useState(0);
   const [phase, setPhase] = useState('build'); // 'build' | 'moodboard' | 'cart'
+  const [cartError, setCartError] = useState(null);
   const outfitRefs = useRef({});
   const stepRefs = useRef({});
   const moodRef = useRef(null);
@@ -108,9 +117,32 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
     onTimerStateChange?.({ active: false, timeLeft: 10 * 60 });
   };
 
-  const handleAddToBag = () => {
-    onTimerStateChange?.({ active: false, timeLeft: 0 });
-    onExit?.();
+  const handleAddToBag = async () => {
+    setCartError(null);
+    const pieces = CATEGORIES.map((cat) => getItem(outfits[0], cat.key)).filter(Boolean);
+    if (pieces.length === 0) {
+      setCartError('Choose at least one piece before adding your look to the bag.');
+      return;
+    }
+    try {
+      for (const piece of pieces) {
+        const response = await fetch('/api/cart', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug: slugify(piece.name), qty: 1 }),
+        });
+        if (!response.ok) {
+          const payload = await response.json().catch(() => ({}));
+          throw new Error(payload?.error || `Unable to add ${piece.name} to your bag.`);
+        }
+      }
+      onTimerStateChange?.({ active: false, timeLeft: 0 });
+      try { localStorage.setItem('svara-cart-count', String(pieces.length)); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('svaraCartUpdated', { detail: { count: pieces.length } })); } catch (e) {}
+      window.location.assign('/checkout');
+    } catch (error) {
+      setCartError(error instanceof Error ? error.message : 'Unable to add this look to your bag.');
+    }
   };
 
   const firstIncomplete = outfits.findIndex((outfit) => !isComplete(outfit));
@@ -259,12 +291,19 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
       )}
 
       {phase === 'cart' && (
-        <CartSummary
-          outfits={outfits}
-          onContinueShopping={handleContinueShopping}
-          onCheckout={() => {}}
-          onAddToBag={handleAddToBag}
-        />
+        <>
+          {cartError ? (
+            <p className="ob-cart-error" role="alert" style={{ textAlign: 'center', color: '#8a2b2b', fontFamily: 'var(--font-family-primary)' }}>
+              {cartError}
+            </p>
+          ) : null}
+          <CartSummary
+            outfits={outfits}
+            onContinueShopping={handleContinueShopping}
+            onCheckout={() => { window.location.assign('/checkout'); }}
+            onAddToBag={handleAddToBag}
+          />
+        </>
       )}
     </div>
   );
