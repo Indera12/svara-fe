@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import SvaraBox from "./SvaraBox";
 import HowItWorks from "./HowItWorks";
 import OutfitBuilder from "./OutfitBuilder";
+import BoxPage from "./BoxPage";
 
 const ROUTES = Object.freeze({
   home: "/",
@@ -20,7 +21,7 @@ const resolveRouteFromPath = (path) => {
   }
 
   if (path === ROUTES.cart) {
-    return { page: "home", builderSection: "cart" };
+    return { page: "cart", builderSection: null };
   }
 
   return { page: "home", builderSection: null };
@@ -43,7 +44,10 @@ function Navbar({ theme, toggleTheme, onOpenShop, onOpenCart, onNavigateHome, on
   }, [open]);
 
   useEffect(() => {
-    const h = () => setCartCount(Number(localStorage.getItem('svara-cart-count') || 0));
+    const h = (event) => {
+      const count = event instanceof CustomEvent ? event.detail?.count : null;
+      setCartCount(Number.isFinite(count) ? count : Number(localStorage.getItem('svara-cart-count') || 0));
+    };
     // custom event from same window
     window.addEventListener('svaraCartUpdated', h);
     // storage event for other windows
@@ -311,6 +315,7 @@ export default function AlternateApp() {
   const [page, setPage] = useState(() => resolveRouteFromPath(window.location.pathname).page);
   const [builderSection, setBuilderSection] = useState(() => resolveRouteFromPath(window.location.pathname).builderSection);
   const [sessionTimer, setSessionTimer] = useState({ active: false, timeLeft: 10 * 60 });
+  const [emailNotice, setEmailNotice] = useState(false);
   const builderRef = useRef(null);
   const TIMER_SECONDS = 10 * 60;
 
@@ -393,8 +398,22 @@ export default function AlternateApp() {
   };
 
   const openCart = () => {
-    goToBuilderPath("/cart", "cart");
+    setPage("cart");
+    setBuilderSection(null);
+    window.history.pushState({}, "", ROUTES.cart);
   };
+
+  const handleEmailLook = () => {
+    navigateToHome();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setEmailNotice(true);
+  };
+
+  useEffect(() => {
+    if (!emailNotice) return undefined;
+    const timeoutId = window.setTimeout(() => setEmailNotice(false), 8000);
+    return () => window.clearTimeout(timeoutId);
+  }, [emailNotice]);
 
   return (
     <>
@@ -429,20 +448,32 @@ export default function AlternateApp() {
           </span>
         </div>
       )}
+      {emailNotice && (
+        <div className="sv-email-notice" role="status">
+          <div>
+            <strong>Your message is ready to send.</strong>
+            <p>Your email app should open with your selections. Press Send there, and stay tuned for updates from Svara.</p>
+          </div>
+          <button type="button" onClick={() => setEmailNotice(false)} aria-label="Dismiss email message">
+            ×
+          </button>
+        </div>
+      )}
 
       <div style={{ position: "relative", background: "var(--gradient-body)" }}>
         {builderSection ? (
           <div id="shop" ref={builderRef}>
             <OutfitBuilder
               initialSection={builderSection}
-              onExit={() => {
-                setBuilderSection(null);
-                setPage("home");
-                window.history.pushState({}, "", ROUTES.home);
-              }}
+              onExit={openCart}
               onTimerStateChange={setSessionTimer}
             />
           </div>
+        ) : page === "cart" ? (
+          <BoxPage
+            onContinueShopping={() => goToBuilderPath(ROUTES.shop, "dress")}
+            onEmailLook={handleEmailLook}
+          />
         ) : page === "about" ? (
           <HowItWorks />
         ) : (

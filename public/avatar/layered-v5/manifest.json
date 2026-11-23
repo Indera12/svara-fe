@@ -1,0 +1,1234 @@
+{
+  "version": 1,
+  "artboard": {
+    "width": 1024,
+    "height": 1536
+  },
+  "bodyFamily": "approved-v1",
+  "parts": {
+    "body-0": {
+      "id": "body-0",
+      "kind": "body",
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "width": 1024,
+      "height": 1536,
+      "src": "/avatar/layered-v5/body-0.webp",
+      "bytes": 246002,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "body",
+      "anchor": null
+    },
+    "dress-0": {
+      "id": "dress-0",
+      "kind": "dress",
+      "index": 0,
+      "x": 275,
+      "y": 201,
+      "width": 445,
+      "height": 714,
+      "src": "/avatar/layered-v5/dress-0.webp",
+      "bytes": 279618,
+      "placement": {
+        "x": 275,
+        "y": 201,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "dress-0",
+      "anchor": null
+    },
+    "dress-1": {
+      "id": "dress-1",
+      "kind": "dress",
+      "index": 1,
+      "x": 310,
+      "y": 201,
+      "width": 410,
+      "height": 714,
+      "src": "/avatar/layered-v5/dress-1.webp",
+      "bytes": 260562,
+      "placement": {
+        "x": 310,
+        "y": 201,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "dress-1",
+      "anchor": null
+    },
+    "dress-2": {
+      "id": "dress-2",
+      "kind": "dress",
+      "index": 2,
+      "x": 268,
+      "y": 201,
+      "width": 452,
+      "height": 714,
+      "src": "/avatar/layered-v5/dress-2.webp",
+      "bytes": 347966,
+      "placement": {
+        "x": 268,
+        "y": 201,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "dress-2",
+      "anchor": null
+    },
+    "dress-3": {
+      "id": "dress-3",
+      "kind": "dress",
+      "index": 3,
+      "x": 294,
+      "y": 205,
+      "width": 426,
+      "height": 710,
+      "src": "/avatar/layered-v5/dress-3.webp",
+      "bytes": 217280,
+      "placement": {
+        "x": 294,
+        "y": 205,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "dress-3",
+      "anchor": null
+    },
+    "dress-4": {
+      "id": "dress-4",
+      "kind": "dress",
+      "index": 4,
+      "x": 300,
+      "y": 201,
+      "width": 500,
+      "height": 1247,
+      "src": "/avatar/layered-v5/dress-4.webp",
+      "bytes": 324602,
+      "placement": {
+        "x": 300,
+        "y": 201,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "dress-4",
+      "anchor": null
+    },
+    "dress-5": {
+      "id": "dress-5",
+      "kind": "dress",
+      "index": 5,
+      "x": 258,
+      "y": 201,
+      "width": 612,
+      "height": 1205,
+      "src": "/avatar/layered-v5/dress-5.webp",
+      "bytes": 450598,
+      "placement": {
+        "x": 258,
+        "y": 201,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "dress-5",
+      "anchor": null
+    },
+    "dress-6": {
+      "id": "dress-6",
+      "kind": "dress",
+      "index": 6,
+      "x": 323,
+      "y": 201,
+      "width": 495,
+      "height": 1200,
+      "src": "/avatar/layered-v5/dress-6.webp",
+      "bytes": 274000,
+      "placement": {
+        "x": 323,
+        "y": 201,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "dress-6",
+      "anchor": null
+    },
+    "shoes-0": {
+      "id": "shoes-0",
+      "kind": "shoes",
+      "index": 0,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-0.webp",
+      "bytes": 49626,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-0",
+      "anchor": null
+    },
+    "shoes-1": {
+      "id": "shoes-1",
+      "kind": "shoes",
+      "index": 1,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-1.webp",
+      "bytes": 48196,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-1",
+      "anchor": null
+    },
+    "shoes-2": {
+      "id": "shoes-2",
+      "kind": "shoes",
+      "index": 2,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-2.webp",
+      "bytes": 53226,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-2",
+      "anchor": null
+    },
+    "shoes-3": {
+      "id": "shoes-3",
+      "kind": "shoes",
+      "index": 3,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-3.webp",
+      "bytes": 53864,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-3",
+      "anchor": null
+    },
+    "shoes-4": {
+      "id": "shoes-4",
+      "kind": "shoes",
+      "index": 4,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-4.webp",
+      "bytes": 60862,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-4",
+      "anchor": null
+    },
+    "shoes-5": {
+      "id": "shoes-5",
+      "kind": "shoes",
+      "index": 5,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-5.webp",
+      "bytes": 51958,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-5",
+      "anchor": null
+    },
+    "shoes-6": {
+      "id": "shoes-6",
+      "kind": "shoes",
+      "index": 6,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-6.webp",
+      "bytes": 55496,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-6",
+      "anchor": null
+    },
+    "shoes-7": {
+      "id": "shoes-7",
+      "kind": "shoes",
+      "index": 7,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-7.webp",
+      "bytes": 58318,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-7",
+      "anchor": null
+    },
+    "shoes-8": {
+      "id": "shoes-8",
+      "kind": "shoes",
+      "index": 8,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-8.webp",
+      "bytes": 47564,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-8",
+      "anchor": null
+    },
+    "shoes-9": {
+      "id": "shoes-9",
+      "kind": "shoes",
+      "index": 9,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-9.webp",
+      "bytes": 63634,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-9",
+      "anchor": null
+    },
+    "shoes-10": {
+      "id": "shoes-10",
+      "kind": "shoes",
+      "index": 10,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-10.webp",
+      "bytes": 66158,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-10",
+      "anchor": null
+    },
+    "shoes-11": {
+      "id": "shoes-11",
+      "kind": "shoes",
+      "index": 11,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-11.webp",
+      "bytes": 55678,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-11",
+      "anchor": null
+    },
+    "shoes-12": {
+      "id": "shoes-12",
+      "kind": "shoes",
+      "index": 12,
+      "x": 360,
+      "y": 1260,
+      "width": 520,
+      "height": 276,
+      "src": "/avatar/layered-v5/shoes-12.webp",
+      "bytes": 47140,
+      "placement": {
+        "x": 360,
+        "y": 1260,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": "shoes-12",
+      "anchor": null
+    },
+    "bag-0": {
+      "id": "bag-0",
+      "kind": "bag",
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 559,
+      "src": "/avatar/layered-v5/bag-0.webp",
+      "bytes": 135992,
+      "placement": {
+        "x": 609.177,
+        "y": 780.3878145695364,
+        "scale": 0.5572916666666666,
+        "width": 214,
+        "height": 311.7880794701987,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bagGrip"
+    },
+    "bag-1": {
+      "id": "bag-1",
+      "kind": "bag",
+      "index": 1,
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 254,
+      "src": "/avatar/layered-v5/bag-1.webp",
+      "bytes": 78634,
+      "placement": {
+        "x": 591.1385,
+        "y": 783.4451532033427,
+        "scale": 0.5598958333333334,
+        "width": 215,
+        "height": 141.9359331476323,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bagGrip"
+    },
+    "bag-2": {
+      "id": "bag-2",
+      "kind": "bag",
+      "index": 2,
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 394,
+      "src": "/avatar/layered-v5/bag-2.webp",
+      "bytes": 94172,
+      "placement": {
+        "x": 608,
+        "y": 782.0522743538768,
+        "scale": 0.5572916666666666,
+        "width": 214,
+        "height": 219.31809145129225,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bagGrip"
+    },
+    "bag-3": {
+      "id": "bag-3",
+      "kind": "bag",
+      "index": 3,
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 418,
+      "src": "/avatar/layered-v5/bag-3.webp",
+      "bytes": 160562,
+      "placement": {
+        "x": 606.145,
+        "y": 781.9853358561968,
+        "scale": 0.5338541666666666,
+        "width": 205,
+        "height": 223.03689687795648,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bagGrip"
+    },
+    "bag-4": {
+      "id": "bag-4",
+      "kind": "bag",
+      "index": 4,
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 360,
+      "src": "/avatar/layered-v5/bag-4.webp",
+      "bytes": 90742,
+      "placement": {
+        "x": 612.751,
+        "y": 782.4519230769231,
+        "scale": 0.546875,
+        "width": 210,
+        "height": 197.1153846153846,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bagGrip"
+    },
+    "bag-5": {
+      "id": "bag-5",
+      "kind": "bag",
+      "index": 5,
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 436,
+      "src": "/avatar/layered-v5/bag-5.webp",
+      "bytes": 71814,
+      "placement": {
+        "x": 616.9075,
+        "y": 781.809239653513,
+        "scale": 0.5338541666666666,
+        "width": 205,
+        "height": 232.82001924927815,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bagGrip"
+    },
+    "bag-6": {
+      "id": "bag-6",
+      "kind": "bag",
+      "index": 6,
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 457,
+      "src": "/avatar/layered-v5/bag-6.webp",
+      "bytes": 98744,
+      "placement": {
+        "x": 615.001,
+        "y": 781.6120853540252,
+        "scale": 0.5338541666666666,
+        "width": 205,
+        "height": 243.77303588748788,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bagGrip"
+    },
+    "bag-7": {
+      "id": "bag-7",
+      "kind": "bag",
+      "index": 7,
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 391,
+      "src": "/avatar/layered-v5/bag-7.webp",
+      "bytes": 112686,
+      "placement": {
+        "x": 612.5,
+        "y": 780.7855009191177,
+        "scale": 0.5338541666666666,
+        "width": 205,
+        "height": 208.57996323529412,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bagGrip"
+    },
+    "bag-8": {
+      "id": "bag-8",
+      "kind": "bag",
+      "index": 8,
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 399,
+      "src": "/avatar/layered-v5/bag-8.webp",
+      "bytes": 113678,
+      "placement": {
+        "x": 612.623,
+        "y": 782.1655772994129,
+        "scale": 0.5338541666666666,
+        "width": 205,
+        "height": 213.02348336594912,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bagGrip"
+    },
+    "bag-9": {
+      "id": "bag-9",
+      "kind": "bag",
+      "index": 9,
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 520,
+      "src": "/avatar/layered-v5/bag-9.webp",
+      "bytes": 97960,
+      "placement": {
+        "x": 610.204,
+        "y": 781.005873340143,
+        "scale": 0.5338541666666666,
+        "width": 205,
+        "height": 277.4514811031665,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bagGrip"
+    },
+    "bag-10": {
+      "id": "bag-10",
+      "kind": "bag",
+      "index": 10,
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 363,
+      "src": "/avatar/layered-v5/bag-10.webp",
+      "bytes": 122960,
+      "placement": {
+        "x": 604.5545,
+        "y": 782.3437014667817,
+        "scale": 0.5598958333333334,
+        "width": 215,
+        "height": 203.1276962899051,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bagGrip"
+    },
+    "bag-11": {
+      "id": "bag-11",
+      "kind": "bag",
+      "index": 11,
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 461,
+      "src": "/avatar/layered-v5/bag-11.webp",
+      "bytes": 168602,
+      "placement": {
+        "x": 616.36,
+        "y": 782.1072151898734,
+        "scale": 0.46875,
+        "width": 180,
+        "height": 216.26582278481013,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bagGrip"
+    },
+    "jewel-0-0": {
+      "id": "jewel-0-0",
+      "kind": "jewel",
+      "set": 0,
+      "index": 0,
+      "x": 421,
+      "y": 141,
+      "width": 23,
+      "height": 28,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-0-ear.webp",
+      "src": "/avatar/layered-v5/jewel-0-0.webp",
+      "bytes": 1474,
+      "placement": {
+        "x": 421,
+        "y": 141,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "leftEar"
+    },
+    "jewel-0-1": {
+      "id": "jewel-0-1",
+      "kind": "jewel",
+      "set": 0,
+      "index": 1,
+      "x": 537,
+      "y": 157,
+      "width": 19,
+      "height": 25,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-0-ear.webp",
+      "src": "/avatar/layered-v5/jewel-0-1.webp",
+      "bytes": 1116,
+      "placement": {
+        "x": 537,
+        "y": 157,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "rightEar"
+    },
+    "jewel-1-0": {
+      "id": "jewel-1-0",
+      "kind": "jewel",
+      "set": 1,
+      "index": 0,
+      "x": 279,
+      "y": 790,
+      "width": 14,
+      "height": 9,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-1-ring.webp",
+      "src": "/avatar/layered-v5/jewel-1-0.webp",
+      "bytes": 466,
+      "placement": {
+        "x": 279,
+        "y": 790,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "leftWrist"
+    },
+    "jewel-1-1": {
+      "id": "jewel-1-1",
+      "kind": "jewel",
+      "set": 1,
+      "index": 1,
+      "x": 703,
+      "y": 792,
+      "width": 13,
+      "height": 10,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-1-ring.webp",
+      "src": "/avatar/layered-v5/jewel-1-1.webp",
+      "bytes": 464,
+      "placement": {
+        "x": 703,
+        "y": 792,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "rightWrist"
+    },
+    "jewel-2-0": {
+      "id": "jewel-2-0",
+      "kind": "jewel",
+      "set": 2,
+      "index": 0,
+      "x": 420,
+      "y": 141,
+      "width": 17,
+      "height": 34,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-2-ear.webp",
+      "src": "/avatar/layered-v5/jewel-2-0.webp",
+      "bytes": 1330,
+      "placement": {
+        "x": 420,
+        "y": 141,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "leftEar"
+    },
+    "jewel-2-1": {
+      "id": "jewel-2-1",
+      "kind": "jewel",
+      "set": 2,
+      "index": 1,
+      "x": 536,
+      "y": 157,
+      "width": 14,
+      "height": 30,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-2-ear.webp",
+      "src": "/avatar/layered-v5/jewel-2-1.webp",
+      "bytes": 1094,
+      "placement": {
+        "x": 536,
+        "y": 157,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "rightEar"
+    },
+    "jewel-2-2": {
+      "id": "jewel-2-2",
+      "kind": "jewel",
+      "set": 2,
+      "index": 2,
+      "x": 442,
+      "y": 228,
+      "width": 107,
+      "height": 93,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-2-neck.webp",
+      "src": "/avatar/layered-v5/jewel-2-2.webp",
+      "bytes": 5182,
+      "placement": {
+        "x": 442,
+        "y": 228,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "neck"
+    },
+    "jewel-3-0": {
+      "id": "jewel-3-0",
+      "kind": "jewel",
+      "set": 3,
+      "index": 0,
+      "x": 421,
+      "y": 141,
+      "width": 20,
+      "height": 20,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-3-ear.webp",
+      "src": "/avatar/layered-v5/jewel-3-0.webp",
+      "bytes": 1020,
+      "placement": {
+        "x": 421,
+        "y": 141,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "leftEar"
+    },
+    "jewel-3-1": {
+      "id": "jewel-3-1",
+      "kind": "jewel",
+      "set": 3,
+      "index": 1,
+      "x": 537,
+      "y": 157,
+      "width": 16,
+      "height": 18,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-3-ear.webp",
+      "src": "/avatar/layered-v5/jewel-3-1.webp",
+      "bytes": 838,
+      "placement": {
+        "x": 537,
+        "y": 157,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "rightEar"
+    },
+    "jewel-3-2": {
+      "id": "jewel-3-2",
+      "kind": "jewel",
+      "set": 3,
+      "index": 2,
+      "x": 443,
+      "y": 228,
+      "width": 105,
+      "height": 73,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-3-neck.webp",
+      "src": "/avatar/layered-v5/jewel-3-2.webp",
+      "bytes": 4010,
+      "placement": {
+        "x": 443,
+        "y": 228,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "neck"
+    },
+    "jewel-3-3": {
+      "id": "jewel-3-3",
+      "kind": "jewel",
+      "set": 3,
+      "index": 3,
+      "x": 687,
+      "y": 745,
+      "width": 39,
+      "height": 20,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-3-bracelet.webp",
+      "src": "/avatar/layered-v5/jewel-3-3.webp",
+      "bytes": 1096,
+      "placement": {
+        "x": 687,
+        "y": 745,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "rightWrist"
+    },
+    "jewel-4-0": {
+      "id": "jewel-4-0",
+      "kind": "jewel",
+      "set": 4,
+      "index": 0,
+      "x": 421,
+      "y": 141,
+      "width": 19,
+      "height": 29,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-4-ear.webp",
+      "src": "/avatar/layered-v5/jewel-4-0.webp",
+      "bytes": 1434,
+      "placement": {
+        "x": 421,
+        "y": 141,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "leftEar"
+    },
+    "jewel-4-1": {
+      "id": "jewel-4-1",
+      "kind": "jewel",
+      "set": 4,
+      "index": 1,
+      "x": 537,
+      "y": 157,
+      "width": 16,
+      "height": 25,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-4-ear.webp",
+      "src": "/avatar/layered-v5/jewel-4-1.webp",
+      "bytes": 1108,
+      "placement": {
+        "x": 537,
+        "y": 157,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "rightEar"
+    },
+    "jewel-4-2": {
+      "id": "jewel-4-2",
+      "kind": "jewel",
+      "set": 4,
+      "index": 2,
+      "x": 443,
+      "y": 228,
+      "width": 106,
+      "height": 112,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-4-neck.webp",
+      "src": "/avatar/layered-v5/jewel-4-2.webp",
+      "bytes": 7172,
+      "placement": {
+        "x": 443,
+        "y": 228,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "neck"
+    },
+    "jewel-4-3": {
+      "id": "jewel-4-3",
+      "kind": "jewel",
+      "set": 4,
+      "index": 3,
+      "x": 445,
+      "y": 96,
+      "width": 120,
+      "height": 47,
+      "attachmentKind": "fitted-glasses",
+      "source": "/avatar/modular-v1/glasses-v3-reference.webp",
+      "src": "/avatar/layered-v5/jewel-4-3.webp",
+      "bytes": 4280,
+      "placement": {
+        "x": 445,
+        "y": 96,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "bridge"
+    },
+    "jewel-5-0": {
+      "id": "jewel-5-0",
+      "kind": "jewel",
+      "set": 5,
+      "index": 0,
+      "x": 421,
+      "y": 141,
+      "width": 21,
+      "height": 21,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-5-ear.webp",
+      "src": "/avatar/layered-v5/jewel-5-0.webp",
+      "bytes": 1172,
+      "placement": {
+        "x": 421,
+        "y": 141,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "leftEar"
+    },
+    "jewel-5-1": {
+      "id": "jewel-5-1",
+      "kind": "jewel",
+      "set": 5,
+      "index": 1,
+      "x": 537,
+      "y": 157,
+      "width": 17,
+      "height": 19,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-5-ear.webp",
+      "src": "/avatar/layered-v5/jewel-5-1.webp",
+      "bytes": 1016,
+      "placement": {
+        "x": 537,
+        "y": 157,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "rightEar"
+    },
+    "jewel-5-2": {
+      "id": "jewel-5-2",
+      "kind": "jewel",
+      "set": 5,
+      "index": 2,
+      "x": 442,
+      "y": 228,
+      "width": 107,
+      "height": 113,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-5-neck.webp",
+      "src": "/avatar/layered-v5/jewel-5-2.webp",
+      "bytes": 6432,
+      "placement": {
+        "x": 442,
+        "y": 228,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "neck"
+    },
+    "jewel-5-3": {
+      "id": "jewel-5-3",
+      "kind": "jewel",
+      "set": 5,
+      "index": 3,
+      "x": 687,
+      "y": 719,
+      "width": 28,
+      "height": 50,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-5-watch.webp",
+      "src": "/avatar/layered-v5/jewel-5-3.webp",
+      "bytes": 2414,
+      "placement": {
+        "x": 687,
+        "y": 719,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "rightWrist"
+    },
+    "jewel-5-4": {
+      "id": "jewel-5-4",
+      "kind": "jewel",
+      "set": 5,
+      "index": 4,
+      "x": 258,
+      "y": 749,
+      "width": 36,
+      "height": 18,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-5-bangle.webp",
+      "src": "/avatar/layered-v5/jewel-5-4.webp",
+      "bytes": 1232,
+      "placement": {
+        "x": 258,
+        "y": 749,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "leftWrist"
+    },
+    "jewel-5-5": {
+      "id": "jewel-5-5",
+      "kind": "jewel",
+      "set": 5,
+      "index": 5,
+      "x": 703,
+      "y": 792,
+      "width": 14,
+      "height": 10,
+      "attachmentKind": "jewellery",
+      "source": "/avatar/v2/acc-5-ring.webp",
+      "src": "/avatar/layered-v5/jewel-5-5.webp",
+      "bytes": 418,
+      "placement": {
+        "x": 703,
+        "y": 792,
+        "scale": 1,
+        "rotation": 0
+      },
+      "maskKey": null,
+      "anchor": "rightWrist"
+    }
+  },
+  "anchors": {
+    "leftEye": {
+      "x": 483,
+      "y": 110
+    },
+    "rightEye": {
+      "x": 536,
+      "y": 117
+    },
+    "bridge": {
+      "x": 514,
+      "y": 115
+    },
+    "leftEar": {
+      "x": 431,
+      "y": 154
+    },
+    "rightEar": {
+      "x": 547,
+      "y": 168
+    },
+    "neck": {
+      "x": 497,
+      "y": 235
+    },
+    "leftWrist": {
+      "x": 282,
+      "y": 754
+    },
+    "rightWrist": {
+      "x": 711,
+      "y": 755
+    },
+    "bagGrip": {
+      "x": 715,
+      "y": 786
+    },
+    "leftAnkle": {
+      "x": 473,
+      "y": 1290
+    },
+    "rightAnkle": {
+      "x": 743,
+      "y": 1327
+    }
+  },
+  "garmentRules": {
+    "0": {
+      "hideLegs": false,
+      "feetPath": null
+    },
+    "1": {
+      "hideLegs": false,
+      "feetPath": null
+    },
+    "2": {
+      "hideLegs": false,
+      "feetPath": null
+    },
+    "3": {
+      "hideLegs": false,
+      "feetPath": null
+    },
+    "4": {
+      "hideLegs": true,
+      "feetPath": "M0 1405 H590 V1536 H0 Z M590 1412 H1024 V1536 H590 Z"
+    },
+    "5": {
+      "hideLegs": true,
+      "feetPath": "M0 1395 H580 V1536 H0 Z M580 1355 H1024 V1536 H580 Z"
+    },
+    "6": {
+      "hideLegs": true,
+      "feetPath": "M0 1374 H590 V1536 H0 Z M590 1392 H1024 V1536 H590 Z"
+    }
+  },
+  "jewellerySets": [
+    [
+      "jewel-0-0",
+      "jewel-0-1"
+    ],
+    [
+      "jewel-1-0",
+      "jewel-1-1"
+    ],
+    [
+      "jewel-2-0",
+      "jewel-2-1",
+      "jewel-2-2"
+    ],
+    [
+      "jewel-3-0",
+      "jewel-3-1",
+      "jewel-3-2",
+      "jewel-3-3"
+    ],
+    [
+      "jewel-4-0",
+      "jewel-4-1",
+      "jewel-4-2",
+      "jewel-4-3"
+    ],
+    [
+      "jewel-5-0",
+      "jewel-5-1",
+      "jewel-5-2",
+      "jewel-5-3",
+      "jewel-5-4",
+      "jewel-5-5"
+    ]
+  ]
+}

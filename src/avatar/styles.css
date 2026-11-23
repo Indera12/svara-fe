@@ -1,0 +1,15 @@
+@import './fitting-room.css';
+@import './avatar.css';
+@import './fitting-studio.css';
+@import './avatar-spotlight.css';
+
+/* Minimal host defaults. No homepage, Bootstrap, icon font or remote font required. */
+.fitting-room,.avatar-dialog,.fs-app {
+  --font-family-primary: ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-family-accent: Georgia,serif; --color-border-teal:#263f352b;
+  --color-bg-offwhite:#f5f2e9; --color-text-primary:#263f35; --color-text-teal-medium:#64725f;
+}
+.fitting-room,.fitting-room *,.avatar-dialog,.avatar-dialog * { box-sizing:border-box; }
+.svara-avatar-canvas { position:relative; width:100%; aspect-ratio:2/3; }
+.svara-avatar-canvas .fr-character-canvas { position:absolute; inset:0; width:100%; height:100%; }
+.avatar-dialog .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }

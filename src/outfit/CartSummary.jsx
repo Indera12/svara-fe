@@ -2,7 +2,7 @@ import { CATEGORIES, getItem } from './data';
 import Reveal from './Reveal';
 
 // Cart grouped by outfit, with line items, per-outfit and grand totals.
-export default function CartSummary({ outfits, onContinueShopping, onCheckout, onAddToBag }) {
+export default function CartSummary({ outfits, onContinueShopping, onCheckout, onAddToBag, error }) {
   const hasSelection = outfits.some((outfit) => CATEGORIES.some((cat) => getItem(outfit, cat.key)));
 
   return (
@@ -40,6 +40,7 @@ export default function CartSummary({ outfits, onContinueShopping, onCheckout, o
       )}
 
       <Reveal className="ob-cart-actions ob-cart-actions--summary" delay={260}>
+        {error && <p className="ob-box-error" role="alert">{error}</p>}
         {hasSelection && (
           <button type="button" className="ob-primary-btn ob-primary-btn--large ob-primary-btn--full" onClick={onAddToBag || onCheckout}>
             Add look to bag

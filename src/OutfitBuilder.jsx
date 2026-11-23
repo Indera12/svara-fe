@@ -6,6 +6,8 @@ import CompleteCard from './outfit/CompleteCard';
 import UpNextCard from './outfit/UpNextCard';
 import MoodBoard from './outfit/MoodBoard';
 import CartSummary from './outfit/CartSummary';
+import AvatarDialog from './avatar/AvatarDialog';
+import { addLookToCart } from './outfit/cartStorage';
 
 const NUM_OUTFITS = 1;
 
@@ -15,6 +17,9 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
   const [outfits, setOutfits] = useState(() => [emptyOutfit()]);
   const [activeOutfit, setActiveOutfit] = useState(0);
   const [phase, setPhase] = useState('build'); // 'build' | 'moodboard' | 'cart'
+  const [avatarOpen, setAvatarOpen] = useState(false);
+  const [avatarLook, setAvatarLook] = useState(null);
+  const [cartError, setCartError] = useState('');
   const outfitRefs = useRef({});
   const stepRefs = useRef({});
   const moodRef = useRef(null);
@@ -92,6 +97,27 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
     );
   };
 
+  const openAvatar = () => {
+    const outfit = outfits[activeOutfit];
+    setAvatarLook(
+      Object.fromEntries(CATEGORIES.map(({ key }) => [key, outfit[key] ?? 0]))
+    );
+    setAvatarOpen(true);
+  };
+
+  const useAvatarLook = (look) => {
+    const nextOutfits = outfits.map((outfit, index) =>
+      index === activeOutfit ? { ...outfit, ...look } : outfit
+    );
+    setOutfits(nextOutfits);
+    setAvatarOpen(false);
+
+    if (isComplete(nextOutfits[activeOutfit])) {
+      onTimerStateChange?.({ active: true, timeLeft: 10 * 60 });
+      setTimeout(() => setPhase('cart'), 700);
+    }
+  };
+
   const editOutfit = (index) => {
     setActiveOutfit(index);
     setPhase('build');
@@ -109,6 +135,15 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
   };
 
   const handleAddToBag = () => {
+    try {
+      addLookToCart(outfits[activeOutfit]);
+      setCartError('');
+    } catch (error) {
+      console.error('Could not add the selected look to the box.', error);
+      setCartError('We could not add this look to your box. Please try again.');
+      return;
+    }
+
     onTimerStateChange?.({ active: false, timeLeft: 0 });
     onExit?.();
   };
@@ -189,6 +224,10 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
                       })}
                     </div>
 
+                    <button type="button" className="ob-ghost-btn" onClick={openAvatar}>
+                      Try on avatar
+                    </button>
+
                     {completed && (
                       <button type="button" className="ob-ghost-btn ob-done-btn" onClick={doneEditing}>
                         ✓ done editing
@@ -264,6 +303,15 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
           onContinueShopping={handleContinueShopping}
           onCheckout={() => {}}
           onAddToBag={handleAddToBag}
+          error={cartError}
+        />
+      )}
+      {avatarOpen && avatarLook && (
+        <AvatarDialog
+          outfit={avatarLook}
+          onChange={setAvatarLook}
+          onClose={() => setAvatarOpen(false)}
+          onUse={useAvatarLook}
         />
       )}
     </div>

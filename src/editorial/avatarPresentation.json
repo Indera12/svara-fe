@@ -1,0 +1,54 @@
+{
+  "after-hours": {
+    "src": "/editorial/avatars-hd/after-hours.webp",
+    "width": 639,
+    "height": 1522,
+    "crop": {
+      "left": 225,
+      "top": 0,
+      "width": 639,
+      "height": 1522
+    },
+    "source": "public/editorial/after-hours.png",
+    "losslessVisiblePixelParity": true
+  },
+  "golden-hour": {
+    "src": "/editorial/avatars-hd/golden-hour.webp",
+    "width": 654,
+    "height": 1517,
+    "crop": {
+      "left": 225,
+      "top": 0,
+      "width": 654,
+      "height": 1517
+    },
+    "source": "public/editorial/golden-hour.png",
+    "losslessVisiblePixelParity": true
+  },
+  "slow-sunday": {
+    "src": "/editorial/avatars-hd/slow-sunday.webp",
+    "width": 659,
+    "height": 1524,
+    "crop": {
+      "left": 225,
+      "top": 0,
+      "width": 659,
+      "height": 1524
+    },
+    "source": "public/editorial/slow-sunday.png",
+    "losslessVisiblePixelParity": true
+  },
+  "garden-party": {
+    "src": "/editorial/avatars-hd/garden-party.webp",
+    "width": 650,
+    "height": 1518,
+    "crop": {
+      "left": 225,
+      "top": 0,
+      "width": 650,
+      "height": 1518
+    },
+    "source": "public/editorial/garden-party.png",
+    "losslessVisiblePixelParity": true
+  }
+}

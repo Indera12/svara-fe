@@ -1,0 +1,14 @@
+export { default as FittingRoom } from './FittingRoom.jsx';
+export { default as AvatarDialog } from './AvatarDialog.jsx';
+export { default as AvatarCanvas } from './AvatarCanvas.jsx';
+export { default as AvatarSpotlight } from '../editorial/AvatarSpotlight.jsx';
+export { default as ModularCharacter } from './ModularCharacter.jsx';
+export { default as FittingStudio } from './FittingStudio.jsx';
+export { CATEGORIES } from '../outfit/data.js';
+export { EDITS as CURATED_LOOKS } from '../editorial/looks.js';
+export { normalizeLook, cyclePiece, swipeDirection } from './wardrobe.js';
+export { randomLook } from './randomLook.js';
+export { createLayeredFrame, LAYERED_MANIFEST, selectedPartIds, preloadLayeredNeighbors } from './layeredAvatar.js';
+export { SKIN_PALETTES, HAIR_PALETTES, HAIRSTYLE_PRESETS, FACE_PRESETS, normalizeLayeredAppearance } from './materialMasks.js';
+export { readAppearance, APPEARANCE_STORAGE } from './LayeredAppearanceControls.jsx';
+export const DEFAULT_LOOK = Object.freeze({ dress: 0, bag: 0, acc: 0, shoes: 0 });
