@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import SvaraBox from "./SvaraBox";
 import HowItWorks from "./HowItWorks";
 import OutfitBuilder from "./OutfitBuilder";
-import BoxPage from "./BoxPage";
+import { parseSharedOutfit } from "./outfit/shareSelection";
 
 const ROUTES = Object.freeze({
   home: "/",
   about: "/about",
   shop: "/shop",
-  cart: "/cart",
+  share: "/share",
 });
 
 const resolveRouteFromPath = (path) => {
@@ -20,17 +20,16 @@ const resolveRouteFromPath = (path) => {
     return { page: "home", builderSection: "dress" };
   }
 
-  if (path === ROUTES.cart) {
-    return { page: "cart", builderSection: null };
+  if (path === ROUTES.share) {
+    return { page: "share", builderSection: null };
   }
 
   return { page: "home", builderSection: null };
 };
 
-function Navbar({ theme, toggleTheme, onOpenShop, onOpenCart, onNavigateHome, onNavigateAbout, currentPage }) {
+function Navbar({ theme, toggleTheme, onOpenShop, onNavigateHome, onNavigateAbout, currentPage }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [cartCount, setCartCount] = useState(() => Number(localStorage.getItem('svara-cart-count') || 0));
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 50);
@@ -42,21 +41,6 @@ function Navbar({ theme, toggleTheme, onOpenShop, onOpenCart, onNavigateHome, on
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [open]);
-
-  useEffect(() => {
-    const h = (event) => {
-      const count = event instanceof CustomEvent ? event.detail?.count : null;
-      setCartCount(Number.isFinite(count) ? count : Number(localStorage.getItem('svara-cart-count') || 0));
-    };
-    // custom event from same window
-    window.addEventListener('svaraCartUpdated', h);
-    // storage event for other windows
-    window.addEventListener('storage', h);
-    return () => {
-      window.removeEventListener('svaraCartUpdated', h);
-      window.removeEventListener('storage', h);
-    };
-  }, []);
 
   const links = [
     { name: "About", id: "Cards" },
@@ -114,7 +98,7 @@ function Navbar({ theme, toggleTheme, onOpenShop, onOpenCart, onNavigateHome, on
           ))}
         </div>
         <div className="sv-nav-actions">
-          <button className="sv-theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
+          {/* <button className="sv-theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
             {theme === "dark" ? (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="5" />
@@ -125,14 +109,7 @@ function Navbar({ theme, toggleTheme, onOpenShop, onOpenCart, onNavigateHome, on
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
             )}
-          </button>
-          <button className="sv-nav-box" type="button" onClick={onOpenCart} aria-label="Open box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 7.5L12 3l9 4.5v10.5L12 21 3 18V7.5Z" />
-              <path d="M3 7.5l9 4.5 9-4.5" />
-              <path d="M12 3v4.5" />
-            </svg>
-          </button>
+          </button> */}
           <button className="sv-hamburger" onClick={() => setOpen(p => !p)}>
             {[0, 1, 2].map(i => <span key={i} />)}
           </button>
@@ -239,7 +216,12 @@ function useJoin() {
               <span className="contact-divider-line contact-divider-line--onteal" />
             </div>
 
-            <a href="mailto:hello@svara.co" className="contact-cta">
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=svarawearyourvoice%40gmail.com"
+              className="contact-cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span className="contact-cta-icon">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M2 5.5C2 4.12 3.12 3 4.5 3h15c1.38 0 2.5 1.12 2.5 2.5v13c0 1.38-1.12 2.5-2.5 2.5h-15C3.12 21 2 19.88 2 18.5v-13Zm2.5-.5L12 11.5 19.5 5H4.5Zm0 2.08V18.5h15V7.08l-7.5 5.64L4.5 7.08Z" fill="currentColor" />
@@ -314,8 +296,8 @@ export default function AlternateApp() {
   });
   const [page, setPage] = useState(() => resolveRouteFromPath(window.location.pathname).page);
   const [builderSection, setBuilderSection] = useState(() => resolveRouteFromPath(window.location.pathname).builderSection);
+  const [sharedOutfit, setSharedOutfit] = useState(() => parseSharedOutfit(window.location.search));
   const [sessionTimer, setSessionTimer] = useState({ active: false, timeLeft: 10 * 60 });
-  const [emailNotice, setEmailNotice] = useState(false);
   const builderRef = useRef(null);
   const TIMER_SECONDS = 10 * 60;
 
@@ -350,6 +332,11 @@ export default function AlternateApp() {
   }, [theme]);
 
   useEffect(() => {
+    localStorage.removeItem("svara-cart-looks");
+    localStorage.removeItem("svara-cart-count");
+  }, []);
+
+  useEffect(() => {
     if (builderSection && builderRef.current) {
       builderRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -360,6 +347,7 @@ export default function AlternateApp() {
       const nextState = resolveRouteFromPath(window.location.pathname);
       setPage(nextState.page);
       setBuilderSection(nextState.builderSection);
+      setSharedOutfit(nextState.page === "share" ? parseSharedOutfit(window.location.search) : null);
     };
 
     window.addEventListener("popstate", syncPageFromUrl);
@@ -371,6 +359,7 @@ export default function AlternateApp() {
     const nextState = resolveRouteFromPath(ROUTES.home);
     setPage(nextState.page);
     setBuilderSection(nextState.builderSection);
+    setSharedOutfit(null);
     window.history.pushState({}, "", ROUTES.home);
 
     if (targetId) {
@@ -384,36 +373,20 @@ export default function AlternateApp() {
     const nextState = resolveRouteFromPath(path);
     setPage(nextState.page);
     setBuilderSection(section);
+    setSharedOutfit(null);
     window.history.pushState({}, "", path);
   };
 
   const navigateToAbout = () => {
     setPage("about");
     setBuilderSection(null);
+    setSharedOutfit(null);
     window.history.pushState({}, "", ROUTES.about);
   };
 
   const toggleTheme = () => {
     setTheme(prev => prev === "dark" ? "light" : "dark");
   };
-
-  const openCart = () => {
-    setPage("cart");
-    setBuilderSection(null);
-    window.history.pushState({}, "", ROUTES.cart);
-  };
-
-  const handleEmailLook = () => {
-    navigateToHome();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setEmailNotice(true);
-  };
-
-  useEffect(() => {
-    if (!emailNotice) return undefined;
-    const timeoutId = window.setTimeout(() => setEmailNotice(false), 8000);
-    return () => window.clearTimeout(timeoutId);
-  }, [emailNotice]);
 
   return (
     <>
@@ -426,21 +399,11 @@ export default function AlternateApp() {
         onOpenShop={() => {
           goToBuilderPath("/shop", "dress");
         }}
-        onOpenCart={openCart}
       />
       {sessionTimer.active && (
         <div
           className="app-session-timer"
           aria-live="polite"
-          onClick={openCart}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault();
-              openCart();
-            }
-          }}
         >
           <span>
             <span className="app-session-timer__icon" aria-hidden="true">◔</span>
@@ -448,32 +411,31 @@ export default function AlternateApp() {
           </span>
         </div>
       )}
-      {emailNotice && (
-        <div className="sv-email-notice" role="status">
-          <div>
-            <strong>Your message is ready to send.</strong>
-            <p>Your email app should open with your selections. Press Send there, and stay tuned for updates from Svara.</p>
-          </div>
-          <button type="button" onClick={() => setEmailNotice(false)} aria-label="Dismiss email message">
-            ×
-          </button>
-        </div>
-      )}
-
       <div style={{ position: "relative", background: "var(--gradient-body)" }}>
         {builderSection ? (
           <div id="shop" ref={builderRef}>
             <OutfitBuilder
               initialSection={builderSection}
-              onExit={openCart}
               onTimerStateChange={setSessionTimer}
             />
           </div>
-        ) : page === "cart" ? (
-          <BoxPage
-            onContinueShopping={() => goToBuilderPath(ROUTES.shop, "dress")}
-            onEmailLook={handleEmailLook}
+        ) : page === "share" && sharedOutfit ? (
+          <OutfitBuilder
+            key={window.location.search}
+            initialSection="cart"
+            initialOutfit={sharedOutfit}
+            readOnly
           />
+        ) : page === "share" ? (
+          <main className="ob-wrap">
+            <section className="ob-cart">
+              <h1 className="ob-moodboard-title">This selection link is unavailable</h1>
+              <p>It may be incomplete or out of date. Build a fresh look to share it.</p>
+              <button type="button" className="ob-primary-btn ob-primary-btn--large" onClick={() => navigateToHome()}>
+                Build a look
+              </button>
+            </section>
+          </main>
         ) : page === "about" ? (
           <HowItWorks />
         ) : (

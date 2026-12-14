@@ -7,19 +7,24 @@ import UpNextCard from './outfit/UpNextCard';
 import MoodBoard from './outfit/MoodBoard';
 import CartSummary from './outfit/CartSummary';
 import AvatarDialog from './avatar/AvatarDialog';
-import { addLookToCart } from './outfit/cartStorage';
 
 const NUM_OUTFITS = 1;
 
 // Orchestrates the "Build Your Look" journey for a single outfit:
 // dress -> bag -> accessory -> shoes -> cart summary.
-export default function OutfitBuilder({ initialSection = 'dress', onExit, onTimerStateChange }) {
-  const [outfits, setOutfits] = useState(() => [emptyOutfit()]);
+export default function OutfitBuilder({
+  initialSection = 'dress',
+  initialOutfit,
+  readOnly = false,
+  onTimerStateChange,
+}) {
+  const [outfits, setOutfits] = useState(() => [initialOutfit ?? emptyOutfit()]);
   const [activeOutfit, setActiveOutfit] = useState(0);
-  const [phase, setPhase] = useState('build'); // 'build' | 'moodboard' | 'cart'
+  const [phase, setPhase] = useState(() =>
+    initialSection === 'cart' ? 'cart' : initialSection === 'moodboard' ? 'moodboard' : 'build'
+  ); // 'build' | 'moodboard' | 'cart'
   const [avatarOpen, setAvatarOpen] = useState(false);
   const [avatarLook, setAvatarLook] = useState(null);
-  const [cartError, setCartError] = useState('');
   const outfitRefs = useRef({});
   const stepRefs = useRef({});
   const moodRef = useRef(null);
@@ -106,6 +111,11 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
   };
 
   const useAvatarLook = (look) => {
+    if (readOnly) {
+      setAvatarOpen(false);
+      return;
+    }
+
     const nextOutfits = outfits.map((outfit, index) =>
       index === activeOutfit ? { ...outfit, ...look } : outfit
     );
@@ -134,24 +144,15 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
     onTimerStateChange?.({ active: false, timeLeft: 10 * 60 });
   };
 
-  const handleAddToBag = () => {
-    try {
-      addLookToCart(outfits[activeOutfit]);
-      setCartError('');
-    } catch (error) {
-      console.error('Could not add the selected look to the box.', error);
-      setCartError('We could not add this look to your box. Please try again.');
-      return;
-    }
-
-    onTimerStateChange?.({ active: false, timeLeft: 0 });
-    onExit?.();
-  };
-
   const firstIncomplete = outfits.findIndex((outfit) => !isComplete(outfit));
   const outfitIsComplete = outfits.length > 0 && isComplete(outfits[0]);
 
   useEffect(() => {
+    if (readOnly) {
+      onTimerStateChange?.({ active: false, timeLeft: 0 });
+      return undefined;
+    }
+
     if (!outfitIsComplete) {
       if (initialSection === 'cart' || phase === 'cart') {
         return undefined;
@@ -162,7 +163,7 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
 
     onTimerStateChange?.({ active: true, timeLeft: 10 * 60 });
     return undefined;
-  }, [outfitIsComplete, onTimerStateChange, initialSection, phase]);
+  }, [outfitIsComplete, onTimerStateChange, initialSection, phase, readOnly]);
 
   return (
     <div className="ob-wrap">
@@ -172,8 +173,9 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
       </header> */}
 
       <p className="ob-intro">
-        Build your look one step at a time. Start with your dress, then move through bag,
-        accessories and heels.
+        {readOnly
+          ? 'A Svara outfit selection, shared with you.'
+          : 'Build your look one step at a time. Start with your dress, then move through bag, accessories and heels.'}
       </p>
 
       {phase === 'build' && (
@@ -284,12 +286,6 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
             <MoodBoard
               outfits={outfits}
               onAddToCart={() => {
-                const count = CATEGORIES.reduce((total, cat) => {
-                  const value = outfits[0]?.[cat.key];
-                  return value !== null && value !== undefined ? total + 1 : total;
-                }, 0);
-                try { localStorage.setItem('svara-cart-count', String(count)); } catch (e) {}
-                try { window.dispatchEvent(new CustomEvent('svaraCartUpdated', { detail: { count } })); } catch (e) {}
                 setPhase('cart');
               }}
             />
@@ -301,9 +297,8 @@ export default function OutfitBuilder({ initialSection = 'dress', onExit, onTime
         <CartSummary
           outfits={outfits}
           onContinueShopping={handleContinueShopping}
-          onCheckout={() => {}}
-          onAddToBag={handleAddToBag}
-          error={cartError}
+          onTryOnAvatar={openAvatar}
+          readOnly={readOnly}
         />
       )}
       {avatarOpen && avatarLook && (

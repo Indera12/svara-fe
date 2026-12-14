@@ -833,6 +833,32 @@ button { font-family: inherit; }
   border: 0;
   border-radius: 0;
 }
+.ob-shared-look-details {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 18px 22px;
+  list-style: none;
+}
+.ob-shared-look-details li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--ob-line);
+  padding-bottom: 8px;
+}
+.ob-shared-look-details li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.ob-shared-look-details span {
+  color: var(--ob-ink-soft);
+  text-transform: capitalize;
+}
+.ob-shared-look-details strong {
+  color: var(--ob-ink);
+  font-weight: 600;
+}
 .ob-cart-group-head {
   display: flex;
   align-items: center;
@@ -920,6 +946,13 @@ button { font-family: inherit; }
   gap: 14px;
   margin-top: 28px;
 }
+.ob-cart-dm-note {
+  margin: 0;
+  color: var(--ob-ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+}
 .ob-ghost-btn--link {
   width: 100%;
   border-radius: 999px;
@@ -932,9 +965,69 @@ button { font-family: inherit; }
   width: 100%;
   min-height: 58px;
   border-radius: 999px;
+  text-align: center;
   background: var(--ob-green);
   border-color: var(--ob-green);
   box-shadow: 0 12px 26px rgba(43, 62, 52, 0.18);
+}
+.ob-share-split {
+  display: flex;
+  width: 100%;
+}
+.ob-share-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  border-radius: 999px 0 0 999px;
+  text-align: center;
+  text-decoration: none;
+}
+.ob-share-dropdown {
+  position: relative;
+  flex: 0 0 58px;
+}
+.ob-share-dropdown__trigger {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ob-green);
+  border-left-color: rgba(255, 255, 255, 0.45);
+  border-radius: 0 999px 999px 0;
+  background: var(--ob-green);
+  color: var(--ob-paper);
+  cursor: pointer;
+  list-style: none;
+}
+.ob-share-dropdown__trigger::-webkit-details-marker { display: none; }
+.ob-share-dropdown__trigger::marker { content: ''; }
+.ob-share-dropdown__menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 160px;
+  padding: 6px;
+  border: 1px solid var(--ob-line);
+  border-radius: 12px;
+  background: var(--ob-paper);
+  box-shadow: 0 12px 26px rgba(22, 63, 67, 0.16);
+}
+.ob-share-dropdown__menu button {
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ob-ink);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.ob-share-dropdown__menu button:hover {
+  background: rgba(22, 63, 67, 0.08);
 }
 
 /* ───────────────────────── back button ───────────────────────── */
