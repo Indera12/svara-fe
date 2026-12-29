@@ -28,11 +28,24 @@ export default function OutfitBuilder({
   const outfitRefs = useRef({});
   const stepRefs = useRef({});
   const moodRef = useRef(null);
+  const initialTargetIndex = CATEGORIES.findIndex(({ key }) => key === initialSection);
 
   // Start at the top of the journey.
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  useEffect(() => {
+    if (initialTargetIndex < 0) return undefined;
+
+    const timeoutId = window.setTimeout(() => {
+      document
+        .querySelector(`[data-step="0${initialTargetIndex + 1}"]`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 900);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [initialTargetIndex]);
 
   // Honor any initialSection passed from parent (e.g. open cart directly)
   useEffect(() => {
@@ -57,6 +70,8 @@ export default function OutfitBuilder({
 
   // A step is revealed when it is the first step, or every previous step is chosen.
   const stepRevealed = (outfit, catIndex) => {
+    if (catIndex === initialTargetIndex) return true;
+
     for (let i = 0; i < catIndex; i++) {
       const value = outfit[CATEGORIES[i].key];
       if (value === null || value === undefined) return false;

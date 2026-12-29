@@ -21,7 +21,7 @@ export default function SelectionSection({
     >
       <div className="ob-section-rail">
         <span className="ob-section-num">
-          <i className={'ti ' + (chosen ? 'ti-check' : cat.icon)} />
+          {chosen ? '✓' : stepNumber}
         </span>
         <span className="ob-section-line" />
       </div>
@@ -60,7 +60,7 @@ export default function SelectionSection({
                 <span className="ob-card-swatch" style={{ background: option.color + '22' }}>
                   <img src={option.image} alt="" />
                   <span className="ob-card-check">
-                    <i className="ti ti-check" aria-hidden="true" />
+                    ✓
                   </span>
                 </span>
                 <span className="ob-card-meta">

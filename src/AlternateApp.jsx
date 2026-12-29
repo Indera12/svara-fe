@@ -279,7 +279,7 @@ function Footer() {
       <footer style={{ background: "var(--color-primary)", padding: "60px 5% 38px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", borderTop: "1px solid var(--color-accent-gold-bright)" }}>
           <div style={{ paddingTop: 28, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-            <div style={{ fontFamily: "var(--font-family-primary)", fontSize: "0.72rem", color: "var(--color-accent-gold-bright)" }}>© 2026 <span style={{ fontFamily: "'Brittany Signature', cursive" }}>Svara</span>. All rights reserved.</div>
+            <div style={{ fontFamily: "var(--font-family-primary)", fontSize: "0.72rem", color: "var(--color-accent-gold-bright)" }}>© 2026 <span style={{ fontFamily: "'Holimount', Georgia, serif" }}>Svara</span>. All rights reserved.</div>
             <div style={{ fontFamily: "var(--font-family-primary)", fontStyle: "italic", fontSize: "0.88rem", color: "var(--color-accent-gold-bright)" }}>Wear Your Voice.</div>
           </div>
         </div>

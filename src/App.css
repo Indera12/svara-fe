@@ -12,6 +12,21 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+img, svg, canvas, video {
+  max-width: 100%;
+}
+main, section, article, aside, footer {
+  min-width: 0;
+}
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-accent-gold-bright);
+  outline-offset: 3px;
+}
 button, input, textarea, select { font: inherit; }
 ::selection { background: var(--color-overlay-selection); color: var(--color-bg-offwhite-alt); }
 input::placeholder { color: var(--color-overlay-placeholder); }
@@ -58,11 +73,6 @@ a { text-decoration: none; }
   line-height: 1;
   box-shadow: 0 8px 18px rgba(4, 11, 12, 0.14);
 }
-@font-face {
-  font-family: Brittany Signature;
-  src: url('/BrittanySignature.ttf') format('truetype');
-}
-
 /* custom scrollbar */
 ::-webkit-scrollbar { width: var(--size-scrollbar); }
 ::-webkit-scrollbar-track { background: var(--color-bg-dark); }
@@ -435,6 +445,19 @@ a { text-decoration: none; }
 }
 @media (max-width: 480px) {
   .cat-card { width: 100% !important; padding: 18px 12px 16px !important; }
+
+  @media (min-width: 1920px) {
+    .sv-nav {
+      padding-inline: max(5%, calc((100vw - 1720px) / 2));
+    }
+    .cta-inner,
+    .contact-card {
+      max-width: min(720px, 50vw);
+    }
+    .contact-card {
+      padding: clamp(56px, 4vw, 72px);
+    }
+  }
   .cat-card:hover { transform: translateY(0) scale(1) !important; }
   .cta-heading { font-size: clamp(2rem, 7vw, 2.6rem); }
   .cta-pill input { padding: var(--spacing-md) var(--spacing-6xl); }

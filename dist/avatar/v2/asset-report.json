@@ -1,0 +1,298 @@
+{
+  "version": 2,
+  "files": [
+    {
+      "file": "acc-0-ear.webp",
+      "bytes": 20658
+    },
+    {
+      "file": "acc-1-ring.webp",
+      "bytes": 5084
+    },
+    {
+      "file": "acc-2-ear.webp",
+      "bytes": 6228
+    },
+    {
+      "file": "acc-2-neck.webp",
+      "bytes": 15042
+    },
+    {
+      "file": "acc-3-bracelet.webp",
+      "bytes": 20636
+    },
+    {
+      "file": "acc-3-ear.webp",
+      "bytes": 3304
+    },
+    {
+      "file": "acc-3-neck.webp",
+      "bytes": 16312
+    },
+    {
+      "file": "acc-4-ear.webp",
+      "bytes": 7208
+    },
+    {
+      "file": "acc-4-glasses.webp",
+      "bytes": 7618
+    },
+    {
+      "file": "acc-4-neck.webp",
+      "bytes": 14868
+    },
+    {
+      "file": "acc-5-bangle.webp",
+      "bytes": 10280
+    },
+    {
+      "file": "acc-5-ear.webp",
+      "bytes": 5088
+    },
+    {
+      "file": "acc-5-neck.webp",
+      "bytes": 19296
+    },
+    {
+      "file": "acc-5-ring.webp",
+      "bytes": 6650
+    },
+    {
+      "file": "acc-5-watch.webp",
+      "bytes": 11602
+    },
+    {
+      "file": "bag-0.webp",
+      "bytes": 23582
+    },
+    {
+      "file": "bag-1.webp",
+      "bytes": 23654
+    },
+    {
+      "file": "bag-10.webp",
+      "bytes": 23652
+    },
+    {
+      "file": "bag-11.webp",
+      "bytes": 22396
+    },
+    {
+      "file": "bag-2.webp",
+      "bytes": 20030
+    },
+    {
+      "file": "bag-3.webp",
+      "bytes": 26818
+    },
+    {
+      "file": "bag-4.webp",
+      "bytes": 18940
+    },
+    {
+      "file": "bag-5.webp",
+      "bytes": 20848
+    },
+    {
+      "file": "bag-6.webp",
+      "bytes": 26508
+    },
+    {
+      "file": "bag-7.webp",
+      "bytes": 28024
+    },
+    {
+      "file": "bag-8.webp",
+      "bytes": 15092
+    },
+    {
+      "file": "bag-9.webp",
+      "bytes": 21094
+    },
+    {
+      "file": "dress-0.webp",
+      "bytes": 81888
+    },
+    {
+      "file": "dress-1.webp",
+      "bytes": 97798
+    },
+    {
+      "file": "dress-2.webp",
+      "bytes": 115332
+    },
+    {
+      "file": "dress-3.webp",
+      "bytes": 81860
+    },
+    {
+      "file": "dress-4.webp",
+      "bytes": 73168
+    },
+    {
+      "file": "dress-5.webp",
+      "bytes": 82364
+    },
+    {
+      "file": "dress-6.webp",
+      "bytes": 72586
+    },
+    {
+      "file": "shoes-0.webp",
+      "bytes": 17492
+    },
+    {
+      "file": "shoes-1.webp",
+      "bytes": 24624
+    },
+    {
+      "file": "shoes-10.webp",
+      "bytes": 35376
+    },
+    {
+      "file": "shoes-11.webp",
+      "bytes": 25642
+    },
+    {
+      "file": "shoes-12.webp",
+      "bytes": 19064
+    },
+    {
+      "file": "shoes-2.webp",
+      "bytes": 25864
+    },
+    {
+      "file": "shoes-3.webp",
+      "bytes": 22982
+    },
+    {
+      "file": "shoes-4.webp",
+      "bytes": 29212
+    },
+    {
+      "file": "shoes-5.webp",
+      "bytes": 29582
+    },
+    {
+      "file": "shoes-6.webp",
+      "bytes": 25898
+    },
+    {
+      "file": "shoes-7.webp",
+      "bytes": 23658
+    },
+    {
+      "file": "shoes-8.webp",
+      "bytes": 21706
+    },
+    {
+      "file": "shoes-9.webp",
+      "bytes": 28664
+    },
+    {
+      "file": "shoes-front-0-0.webp",
+      "bytes": 8684
+    },
+    {
+      "file": "shoes-front-0-1.webp",
+      "bytes": 8608
+    },
+    {
+      "file": "shoes-front-1-0.webp",
+      "bytes": 8892
+    },
+    {
+      "file": "shoes-front-1-1.webp",
+      "bytes": 8686
+    },
+    {
+      "file": "shoes-front-10-0.webp",
+      "bytes": 12014
+    },
+    {
+      "file": "shoes-front-10-1.webp",
+      "bytes": 12212
+    },
+    {
+      "file": "shoes-front-11-0.webp",
+      "bytes": 9912
+    },
+    {
+      "file": "shoes-front-11-1.webp",
+      "bytes": 10204
+    },
+    {
+      "file": "shoes-front-12-0.webp",
+      "bytes": 8180
+    },
+    {
+      "file": "shoes-front-12-1.webp",
+      "bytes": 8166
+    },
+    {
+      "file": "shoes-front-2-0.webp",
+      "bytes": 9380
+    },
+    {
+      "file": "shoes-front-2-1.webp",
+      "bytes": 9586
+    },
+    {
+      "file": "shoes-front-3-0.webp",
+      "bytes": 9630
+    },
+    {
+      "file": "shoes-front-3-1.webp",
+      "bytes": 9870
+    },
+    {
+      "file": "shoes-front-4-0.webp",
+      "bytes": 10248
+    },
+    {
+      "file": "shoes-front-4-1.webp",
+      "bytes": 10266
+    },
+    {
+      "file": "shoes-front-5-0.webp",
+      "bytes": 10676
+    },
+    {
+      "file": "shoes-front-5-1.webp",
+      "bytes": 10938
+    },
+    {
+      "file": "shoes-front-6-0.webp",
+      "bytes": 9912
+    },
+    {
+      "file": "shoes-front-6-1.webp",
+      "bytes": 10080
+    },
+    {
+      "file": "shoes-front-7-0.webp",
+      "bytes": 10346
+    },
+    {
+      "file": "shoes-front-7-1.webp",
+      "bytes": 10282
+    },
+    {
+      "file": "shoes-front-8-0.webp",
+      "bytes": 8826
+    },
+    {
+      "file": "shoes-front-8-1.webp",
+      "bytes": 8776
+    },
+    {
+      "file": "shoes-front-9-0.webp",
+      "bytes": 9926
+    },
+    {
+      "file": "shoes-front-9-1.webp",
+      "bytes": 10088
+    }
+  ],
+  "totalBytes": 1629660
+}

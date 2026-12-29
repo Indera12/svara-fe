@@ -395,7 +395,7 @@
   }
 
   .how-it-works-card {
-    width: clamp(180px, 85vw, 260px);
+    width: clamp(180px, 78vw, 260px);
     min-height: clamp(260px, 55vw, 320px);
     border-radius: 16px;
   }
@@ -487,6 +487,23 @@
   .footer-left,
   .footer-right {
     width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .how-it-works-stage {
+    max-width: 280px;
+  }
+
+  .stack-0 { --stack-x: -22px; }
+  .stack-2 { --stack-x: 22px; }
+
+  .stack-0 .card-number-badge {
+    left: -28px;
+  }
+
+  .stack-2 .card-number-badge {
+    right: -28px;
   }
 }
 

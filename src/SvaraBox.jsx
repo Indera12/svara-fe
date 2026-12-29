@@ -2,15 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { earrings, shoes, rings, dress, bag } from "./assets";
 import "./tokens.css";
 
-const FONT_CSS = `
-  @font-face {
-    font-family: 'Brittany Signature';
-    src: url('/BrittanySignature.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-  }
-`;
-
 const G = {
   gold: "var(--color-accent-gold)",               // #e6cdb5
   goldBright: "var(--color-accent-gold-lighter)",  // #f6e6d9
@@ -25,15 +16,22 @@ const G = {
   boxBottom: "var(--color-accent-teal-very-dark)", // #0a1f20
 };
 
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
+function useResponsiveBox() {
+  const [viewport, setViewport] = useState(() => ({
+    width: typeof window === "undefined" ? 1280 : window.innerWidth,
+  }));
+
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 600);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
+    const updateViewport = () => setViewport({ width: window.innerWidth });
+    updateViewport();
+    window.addEventListener("resize", updateViewport);
+    return () => window.removeEventListener("resize", updateViewport);
   }, []);
-  return isMobile;
+
+  const isMobile = viewport.width < 600;
+  const isWide = viewport.width >= 1600;
+
+  return { isMobile, isWide };
 }
 
 function Box3D({ isOpen, W, H, D }) {
@@ -57,7 +55,7 @@ function Box3D({ isOpen, W, H, D }) {
           transform: `translateZ(${D / 2}px)`,
           display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column"
         }}>
-          <span style={{ fontFamily: 'Brittany Signature', color: G.gold, fontSize: W * 0.082 }}>Svara</span>
+          <span style={{ fontFamily: 'Holimount, Georgia, serif', color: G.gold, fontSize: W * 0.082 }}>Svara</span>
           <span style={{ fontFamily: "var(--font-family-primary)", fontStyle: "italic", color: G.goldDim, fontSize: W * 0.036, letterSpacing: 5, marginTop: 4 }}>wear your voice</span>
           <div style={{ position: "absolute", bottom: 14, width: 34, height: 9, background: `linear-gradient(135deg, var(--color-accent-gold), ${G.gold}, var(--color-accent-gold-bright))`, borderRadius: 3, boxShadow: "0 2px 6px var(--color-overlay-dark-medium)" }} />
         </div>
@@ -103,7 +101,7 @@ function Box3D({ isOpen, W, H, D }) {
           border: `1px solid var(--color-overlay-selection)`, borderTop: "none",
           transform: `translateZ(${D / 2}px)`, bottom: 0, position: "absolute"
         }}>
-          <span style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", fontFamily: "Brittany Signature", fontStyle: "italic", color: "var(--color-overlay-gold-accent-very-dark)", fontSize: 9, letterSpacing: 4, whiteSpace: "nowrap" }}>✦ svara ✦</span>
+          <span style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", fontFamily: "Holimount, Georgia, serif", fontStyle: "italic", color: "var(--color-overlay-gold-accent-very-dark)", fontSize: 9, letterSpacing: 4, whiteSpace: "nowrap" }}>✦ svara ✦</span>
         </div>
         <div style={{ ...faceBase, width: W, height: D * 0.12, background: G.boxSide, position: "absolute", bottom: 0, transform: `rotateY(180deg) translateZ(${D / 2}px)` }} />
         <div style={{ ...faceBase, width: D, height: D * 0.12, background: G.boxSide, position: "absolute", bottom: 0, transform: `rotateY(-90deg) translateZ(${W / 2}px)` }} />
@@ -220,7 +218,7 @@ const surroundStyles = `
 `;
 
 export default function SvaraBox({ onSelectCategory }) {
-  const isMobile = useIsMobile();
+  const { isMobile, isWide } = useResponsiveBox();
   const [isOpen, setIsOpen] = useState(false);
   const [particles, setParticles] = useState([]);
   const particleId = useRef(0);
@@ -228,13 +226,15 @@ export default function SvaraBox({ onSelectCategory }) {
   const lastScrollY = useRef(0);
   const isFirstIntersect = useRef(true);
 
-  const W = isMobile ? 150 : 220;
-  const H = isMobile ? 105 : 160;
-  const D = isMobile ? 150 : 220;
+  const W = isMobile ? 150 : isWide ? 320 : 220;
+  const H = isMobile ? 105 : isWide ? 230 : 160;
+  const D = isMobile ? 150 : isWide ? 320 : 220;
 
   const imgSizes = isMobile
     ? { dress: [75, 95], bag: [70, 70], earrings: [55, 55], shoes: [82, 55], rings: [65, 54] }
-    : { dress: [110, 140], bag: [100, 100], earrings: [80, 80], shoes: [120, 80], rings: [100, 84] };
+    : isWide
+      ? { dress: [150, 190], bag: [140, 140], earrings: [110, 110], shoes: [165, 110], rings: [135, 115] }
+      : { dress: [110, 140], bag: [100, 100], earrings: [80, 80], shoes: [120, 80], rings: [100, 84] };
 
   const items = isMobile
     ? [
@@ -245,19 +245,14 @@ export default function SvaraBox({ onSelectCategory }) {
         { key: "rings",    label: "rings",    delay: 1.00, tx:   95, ty:  165, src: rings,    w: imgSizes.rings[0],    h: imgSizes.rings[1] },
       ]
     : [
-        { key: "dress",    label: "dress",    delay: 0.55, tx: -190, ty: -140, src: dress,    w: imgSizes.dress[0],    h: imgSizes.dress[1] },
-        { key: "shoes",    label: "shoes",    delay: 0.70, tx:  190, ty: -150, src: shoes,    w: imgSizes.shoes[0],    h: imgSizes.shoes[1] },
-        { key: "bag",      label: "bag",      delay: 0.85, tx: -200, ty:  100, src: bag,      w: imgSizes.bag[0],      h: imgSizes.bag[1] },
-        { key: "earrings",      label: "earrings",      delay: 0.62, tx:    0, ty: -180, src: earrings,      w: imgSizes.earrings[0],      h: imgSizes.earrings[1] },
-        { key: "rings",    label: "rings",    delay: 1.00, tx:   95, ty:  165, src: rings,    w: imgSizes.rings[0],    h: imgSizes.rings[1] },
+        { key: "dress",    label: "dress",    delay: 0.55, tx: isWide ? -280 : -190, ty: isWide ? -190 : -140, src: dress,    w: imgSizes.dress[0],    h: imgSizes.dress[1] },
+        { key: "shoes",    label: "shoes",    delay: 0.70, tx: isWide ? 280 : 190, ty: isWide ? -210 : -150, src: shoes,    w: imgSizes.shoes[0],    h: imgSizes.shoes[1] },
+        { key: "bag",      label: "bag",      delay: 0.85, tx: isWide ? -290 : -200, ty: isWide ? 160 : 100, src: bag,      w: imgSizes.bag[0],      h: imgSizes.bag[1] },
+        { key: "earrings",      label: "earrings",      delay: 0.62, tx: 0, ty: isWide ? -250 : -180, src: earrings,      w: imgSizes.earrings[0],      h: imgSizes.earrings[1] },
+        { key: "rings",    label: "rings",    delay: 1.00, tx: isWide ? 150 : 95, ty: isWide ? 215 : 165, src: rings,    w: imgSizes.rings[0],    h: imgSizes.rings[1] },
       ];
 
   useEffect(() => {
-    if (!document.querySelector("#svara-fonts")) {
-      const s = document.createElement("style");
-      s.id = "svara-fonts"; s.textContent = FONT_CSS;
-      document.head.appendChild(s);
-    }
     if (!document.querySelector("#svara-kf")) {
       const s = document.createElement("style");
       s.id = "svara-kf"; s.textContent = surroundStyles;
@@ -298,16 +293,9 @@ export default function SvaraBox({ onSelectCategory }) {
     }
   };
 
-  const handleMouseEnter = () => { if (!isMobile) { burst(); setIsOpen(true); } };
-  const handleMouseLeave = () => { if (!isMobile) setIsOpen(false); };
-
   const handleBoxClick = () => {
     burst();
-    if (isOpen) {
-      onSelectCategory?.('dress');
-    } else {
-      setIsOpen(true);
-    }
+    setIsOpen((open) => !open);
   };
 
   return (
@@ -381,7 +369,7 @@ export default function SvaraBox({ onSelectCategory }) {
             YOU{" "}
             <span style={{ fontStyle: "italic", fontWeight: 300, fontSize: "1.22em", letterSpacing: "0.02em" }}>×</span>
             {" "}
-            <span style={{ fontFamily: "Brittany Signature", fontStyle: "italic", fontWeight: 300, fontSize: "1.22em", letterSpacing: "0.02em" }}>Svara</span>
+            <span style={{ fontFamily: "Holimount, Georgia, serif", fontStyle: "italic", fontWeight: 300, fontSize: "1.22em", letterSpacing: "0.02em" }}>Svara</span>
           </div>
           <div style={{
             position: "absolute", width: "100%", top: 0, left: "50%", textAlign: "center",
@@ -389,7 +377,7 @@ export default function SvaraBox({ onSelectCategory }) {
             transform: isOpen ? "translateX(-50%)" : "translateX(calc(-50% + 120%))",
             opacity: isOpen ? 1 : 0, pointerEvents: "none",
           }}>
-            <span style={{ fontFamily: "Brittany Signature", fontStyle: "italic", fontWeight: 300, fontSize: "1.22em", letterSpacing: "0.02em" }}>Svara</span>
+            <span style={{ fontFamily: "Holimount, Georgia, serif", fontStyle: "italic", fontWeight: 300, fontSize: "1.22em", letterSpacing: "0.02em" }}>Svara</span>
             {" "}
             <span style={{ fontStyle: "italic", fontWeight: 300, fontSize: "1.22em", letterSpacing: "0.02em" }}>×</span>
             {" "}YOU
@@ -414,9 +402,9 @@ export default function SvaraBox({ onSelectCategory }) {
       {/* Stage */}
       <div style={{
         position: "relative", flexShrink: 0, zIndex: 10,
-        width: isMobile ? "100%" : 600,
-        maxWidth: 640,
-        height: isMobile ? 600 : 520,
+          width: "100%",
+          maxWidth: isMobile ? 600 : isWide ? 1000 : 640,
+          height: isMobile ? "clamp(520px, 96vw, 600px)" : isWide ? "clamp(620px, 42vw, 760px)" : 520,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -444,7 +432,9 @@ export default function SvaraBox({ onSelectCategory }) {
             delay={item.delay}
             targetX={item.tx}
             targetY={item.ty}
-            onClick={() => onSelectCategory?.(item.key === "dress" ? "dress" : item.key === "shoes" ? "shoes" : "acc")}
+            onClick={() => onSelectCategory?.(
+              item.key === "earrings" || item.key === "rings" ? "acc" : item.key
+            )}
           >
             <ProductImage src={item.src} alt={item.label} width={item.w} height={item.h} />
           </ItemCard>
@@ -453,8 +443,6 @@ export default function SvaraBox({ onSelectCategory }) {
         {/* 3D Box */}
         <div
           ref={cardRef}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
           onClick={handleBoxClick}
           style={{
             position: "relative", zIndex: 10,

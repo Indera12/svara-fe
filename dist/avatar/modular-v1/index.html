@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Svara — modular fitting prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3eee4;color:#193d33;font:14px Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:30px 24px}.brand{font-size:10px;letter-spacing:.22em}h1{font:normal clamp(34px,5vw,52px) Georgia,serif;margin:20px 0 12px;letter-spacing:-.04em}.intro{font-size:13px;line-height:1.6;color:#697168;max-width:660px;margin-bottom:25px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.stage{height:700px;position:relative;border:1px solid #d4d5c7;border-radius:24px;background:radial-gradient(ellipse at center,#f3eee4,#eae5da);overflow:hidden;touch-action:pan-x;outline-offset:4px}
+.stage:before{content:"";position:absolute;inset:25px 12%;border:1px solid #ffffff90;border-radius:50% 50% 0 0}
+canvas{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}
+button{font:inherit;min-height:44px;padding:11px 14px;border:1px solid #cbd1c3;border-radius:12px;background:transparent;color:#193d33;cursor:pointer}button:focus-visible{outline:2px solid #193d33;outline-offset:3px}button[aria-pressed=true]{background:#193d33;color:#fff;border-color:#193d33}
+.controls{padding-top:5px}h2{font:normal 29px Georgia;margin:8px 0 23px}.group{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px}.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase}.random{width:100%;background:#193d33;color:#fff;font-weight:bold;margin:8px 0 20px}.hint{color:#697168;font-size:12px;line-height:1.7}#status{min-height:25px;font-size:12px;color:#697168;margin-top:15px}#error{color:#903329}
+.review{border-top:1px solid #d4d5c7;margin-top:32px;padding-top:20px}.review h2{font-size:26px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tile{margin:0}.tile canvas{position:static;display:block;width:100%;height:auto;background:#eae5da;border-radius:12px}.tile figcaption{padding:8px 0;font-size:10px;line-height:1.6;color:#697168}footer{font-size:12px;color:#697168;line-height:1.7;margin-top:28px}
+@media(max-width:760px){main{padding:20px}.layout{grid-template-columns:1fr;gap:20px}.stage{height:min(62svh,520px);min-height:360px;position:sticky;top:12px;z-index:2}.controls{padding:0}h2{margin-top:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><main><span class="brand">THE SVARA ATELIER</span><h1>A wardrobe that fits together.</h1><p class="intro">A working modular fitting prototype: seven clothing sets, thirteen shoes, twelve bags and six jewellery sets combine on one shared character.</p>
+<div class="layout"><div class="stage" tabindex="0" aria-label="Swipe up or down, or use the arrow keys to change the selected category"><canvas id="avatar" role="img" aria-label="Your modular outfit preview"></canvas></div><aside class="controls"><h2>Your wardrobe.</h2><div id="groups"></div><button class="random" id="random">Randomize look</button><p class="hint">Select a category, then swipe up / down on the character or use ↑ / ↓ to browse. Clothing, footwear, bags and jewellery change independently.</p><p id="status" role="status" aria-live="polite">Preparing your wardrobe…</p><p id="error" role="alert"></p></aside></div>
+<section class="review"><h2>Mix and match.</h2><p class="hint">Twelve examples from 6,552 available combinations.</p><div class="grid" id="grid"></div></section>
+<footer>6,552 combinations, assembled from reusable pieces. This prototype uses one fitted character and pose.</footer>
+</main><script type="module">
+import { ModularAnimator,createModularFrame,preloadFittedPieces,cacheStats } from '/src/avatar/modularAvatar.js';
+import { FITTED,allFittedLooks,allCatalogLooks,fitCoverage,bagPlacement,SOURCES } from '/src/avatar/modularContract.js';
+import { CATEGORIES } from '/src/outfit/data.js';
+const names=Object.fromEntries(CATEGORIES.map(c=>[c.key,Object.fromEntries(c.options.map((o,i)=>[i,o.name]))]));
+let look={dress:4,shoes:0,bag:2,acc:0},active='dress',gesture=null;
+const canvas=document.querySelector('#avatar'),status=document.querySelector('#status'),error=document.querySelector('#error');
+const animator=new ModularAnimator(canvas,{onReady:()=>{status.textContent='Your pieces are fitted.';error.textContent=''},onError:e=>{error.textContent=e.message}});
+window.modularAvatar={createModularFrame,allFittedLooks,allCatalogLooks,fitCoverage,bagPlacement,SOURCES,cacheStats,animator,get look(){return look},setLook:commit};
+const groups=document.querySelector('#groups');
+for(const key of ['dress','shoes','bag','acc']){
+ const label=document.createElement('span');label.className='label';label.textContent=key==='dress'?'Clothing':key==='shoes'?'Footwear':key==='acc'?'Jewellery':'Bags';groups.append(label);
+ const group=document.createElement('div');group.className='group';
+ for(const i of FITTED[key]){const b=document.createElement('button');b.dataset.category=key;b.dataset.index=i;b.textContent=names[key][i];b.onclick=()=>{active=key;commit({...look,[key]:i})};group.append(b)}
+ groups.append(group);
+}
+function commit(next){look={...next};canvas.setAttribute('aria-label',Object.keys(names).map(k=>names[k][look[k]]).join(', '));for(const b of groups.querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.index===look[b.dataset.category]));animator.setLook(look)}
+function cycle(delta){const values=FITTED[active],i=values.indexOf(look[active]);commit({...look,[active]:values[(i+delta+values.length)%values.length]})}
+window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();cycle(e.key==='ArrowUp'?1:-1)}});
+const stage=document.querySelector('.stage');
+stage.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;gesture={x:e.clientX,y:e.clientY,id:e.pointerId};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointerup',e=>{if(gesture?.id!==e.pointerId)return;const x=e.clientX-gesture.x,y=e.clientY-gesture.y;gesture=null;if(stage.hasPointerCapture(e.pointerId))stage.releasePointerCapture(e.pointerId);if(Math.abs(y)>=28&&Math.abs(y)>Math.abs(x)*1.2)cycle(y<0?1:-1)});
+stage.addEventListener('pointercancel',()=>gesture=null);
+document.querySelector('#random').onclick=()=>{let next;do{next={...look};for(const key of ['dress','shoes','bag','acc'])next[key]=FITTED[key][Math.floor(Math.random()*FITTED[key].length)]}while(JSON.stringify(next)===JSON.stringify(look));commit(next)};
+await preloadFittedPieces();commit(look);
+// A bounded review gallery; never retain thousands of full outfit canvases.
+for(let i=0;i<12;i++){
+ const combination={dress:i%7,shoes:i%13,bag:i,acc:i%6},frame=await createModularFrame(combination),c=document.createElement('canvas'),f=document.createElement('figure'),caption=document.createElement('figcaption');c.width=256;c.height=384;c.getContext('2d').drawImage(frame,0,0,256,384);frame.width=frame.height=0;f.className='tile';c.dataset.look=JSON.stringify(combination);caption.textContent=Object.keys(names).map(k=>names[k][combination[k]]).join(' · ');f.append(c,caption);document.querySelector('#grid').append(f)
+}
+window.modularAvatar.ready=true;
+</script></body></html>
