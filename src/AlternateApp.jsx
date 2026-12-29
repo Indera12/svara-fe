@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import SvaraBox from "./SvaraBox";
 import HowItWorks from "./HowItWorks";
 import OutfitBuilder from "./OutfitBuilder";
@@ -116,51 +116,54 @@ function Navbar({ theme, toggleTheme, onOpenShop, onNavigateHome, onNavigateAbou
         </div>
       </nav>
 
-      {/* Backdrop — outside nav */}
-      {open && (
-        <div
-          onClick={() => setOpen(false)}
-          style={{
-            position: "fixed", inset: 0,
-            background: "rgba(0,0,0,0.4)",
-            zIndex: 300
-          }}
-        />
-      )}
-
-      {/* Offcanvas — outside nav */}
-      <div style={{
-        position: "fixed", top: 0, right: 0,
-        width: "min(300px, 80vw)", height: "100%",
-        background: "var(--gradient-offcanvas)",
-        zIndex: 350,
-        display: "flex", flexDirection: "column",
-        alignItems: "center", justifyContent: "center", gap: 40,
-        transform: open ? "translateX(0)" : "translateX(100%)",
-        transition: "transform 0.4s cubic-bezier(0.16,1,0.3,1)"
-      }}>
+      <div
+        className={`sv-menu-backdrop${open ? " is-open" : ""}`}
+        aria-hidden={!open}
+        onClick={() => setOpen(false)}
+      />
+      <aside
+        className={`sv-mobile-menu${open ? " is-open" : ""}`}
+        aria-label="Main navigation"
+        aria-hidden={!open}
+      >
+        <div className="sv-mobile-menu__glow" aria-hidden="true" />
         <button
+          type="button"
+          className="sv-mobile-menu__close"
           onClick={() => setOpen(false)}
-          style={{ position: "absolute", top: 24, right: 24, background: "none", border: "none", color: "var(--color-text-teal-dark)", fontSize: "1.5rem", cursor: "pointer" }}
-        >✕</button>
-        {links.map(l => (
-          <a
-            key={l.id}
-            href={`#${l.id.toLowerCase().replace(" ", "-")}`}
-            onClick={(e) => {
-              setOpen(false);
-              handleLinkClick(e, l);
-            }}
-            style={{ fontFamily: "var(--font-family-primary)", fontSize: "20px", color: "#f0eee9", letterSpacing: "0.06em" }}
-          >
-            {l.name}
-          </a>
-        ))}
-        
-        {/* <button className="sv-theme-toggle sv-theme-toggle--offcanvas" onClick={toggleTheme} aria-label="Toggle theme">
-          {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
-        </button> */}
-      </div>
+          aria-label="Close navigation"
+        >
+        </button>
+
+        <div className="sv-mobile-menu__brand">
+          <span>Svara</span>
+          <small>wear your voice</small>
+        </div>
+
+        <nav className="sv-mobile-menu__links" aria-label="Mobile">
+          {links.map((link, index) => (
+            <a
+              key={link.id}
+              href={`#${link.id.toLowerCase().replace(" ", "-")}`}
+              onClick={(event) => {
+                setOpen(false);
+                handleLinkClick(event, link);
+              }}
+              style={{ "--menu-index": index }}
+            >
+              <span className="sv-mobile-menu__number">0{index + 1}</span>
+              <span className="sv-mobile-menu__label">{link.name}</span>
+              <span className="sv-mobile-menu__arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </nav>
+
+        <div className="sv-mobile-menu__footer" aria-hidden="true">
+          <span />
+          <p>Curated for every version of you.</p>
+          <span />
+        </div>
+      </aside>
     </>
   );
 }
@@ -199,7 +202,7 @@ function useJoin() {
     }
   };
 
-  const JoinCard = () => {
+  const JoinCard = useMemo(() => () => {
     const [ctaRef, ctaVis] = useReveal();
 
     return (
@@ -266,7 +269,7 @@ function useJoin() {
         </div>
       </section>
     );
-  };
+  }, []);
 
   return { email, setEmail, status, handleJoin, JoinCard };
 }

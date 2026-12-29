@@ -311,7 +311,7 @@ export default function SvaraBox({ onSelectCategory }) {
       fontFamily: "var(--font-family-primary)",
       touchAction: "manipulation",
       gap: 0,
-      paddingTop: 80,
+      paddingTop: isMobile ? 96 : 112,
       paddingBottom: isMobile ? 32 : 48,
       boxSizing: "border-box",
     }}>
@@ -343,59 +343,132 @@ export default function SvaraBox({ onSelectCategory }) {
         {particles.map(p => <Particle key={p.id} {...p} />)}
       </div>
 
-      {/* Headline */}
+      {/* Editorial headline */}
       <div style={{
         position: "relative", zIndex: 20, width: "100%",
         textAlign: "center",
         animation: "svaraHeadlineIn 1s cubic-bezier(0.2,0.8,0.3,1) 0.1s both",
         flexShrink: 0, pointerEvents: "none",
+        padding: isMobile ? "0 18px" : "0 28px",
       }}>
-        <div style={{
-          fontFamily: "var(--font-family-primary)",
-          fontSize: isMobile ? "clamp(18px,5.5vw,26px)" : "clamp(24px,3vw,38px)",
-          fontWeight: 500, color: "var(--color-text-primary)",
-          letterSpacing: "0.08em", lineHeight: 1.3,
-          textShadow: "0 1px 10px rgba(0,0,0,0.24)",
-          position: "relative", minHeight: "1.6em", overflow: "visible",
-          whiteSpace: "normal",
-          width: isMobile ? "100%" : "min(900px, 60vw)", margin: "0 auto",
-        }}>
-          <div style={{
-            position: "absolute", width: "100%", top: 0, left: "50%", textAlign: "center",
-            transition: "transform 0.65s cubic-bezier(0.4,0,0.2,1), opacity 0.5s ease",
-            transform: isOpen ? "translateX(calc(-50% - 120%))" : "translateX(-50%)",
-            opacity: isOpen ? 0 : 1, pointerEvents: "none",
-          }}>
-            YOU{" "}
-            <span style={{ fontStyle: "italic", fontWeight: 300, fontSize: "1.22em", letterSpacing: "0.02em" }}>×</span>
-            {" "}
-            <span style={{ fontFamily: "Holimount, Georgia, serif", fontStyle: "italic", fontWeight: 300, fontSize: "1.22em", letterSpacing: "0.02em" }}>Svara</span>
+        <div
+          className="sv-hero-brand"
+          aria-label="You by Svara"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: "min(100%, 1120px)",
+            margin: "0 auto",
+          }}
+        >
+          {/* <span
+            aria-hidden="true"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: isMobile ? "5px" : "9px",
+              minWidth: 0,
+              color: "var(--color-text-primary)",
+            }}
+          >
+            <span style={{ width: "7px", height: "7px", background: "currentColor", clipPath: "polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)", flex: "0 0 auto" }} />
+            <span style={{ height: "1px", background: "currentColor", opacity: 0.72, flex: 1 }} />
+          </span> */}
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "baseline",
+              justifyContent: "center",
+              gap: isMobile ? "10px" : "clamp(18px, 2.2vw, 34px)",
+              whiteSpace: "nowrap",
+              color: "var(--color-text-primary)",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "var(--font-family-accent)",
+                fontSize: isMobile ? "clamp(2.15rem, 10vw, 2.75rem)" : "clamp(2.5rem, 4vw, 3.5rem)",
+                fontWeight: 400,
+                letterSpacing: "0.01em",
+                lineHeight: 0.95,
+              }}
+            >
+              YOU
+            </span>
+            <span
+              style={{
+                fontFamily: "var(--font-family-accent)",
+                fontSize: isMobile ? "1.15rem" : "clamp(1.35rem, 2vw, 1.75rem)",
+                fontWeight: 400,
+                lineHeight: 1,
+              }}
+            >
+              ×
+            </span>
+            <span
+              style={{
+                fontFamily: "Holimount, Georgia, serif",
+                fontSize: isMobile ? "clamp(2.5rem, 12vw, 3.25rem)" : "clamp(3rem, 5vw, 4.25rem)",
+                fontWeight: 400,
+                lineHeight: 0.8,
+                transform: "translateY(0.08em)",
+              }}
+            >
+              Svara
+            </span>
           </div>
-          <div style={{
-            position: "absolute", width: "100%", top: 0, left: "50%", textAlign: "center",
-            transition: "transform 0.65s cubic-bezier(0.4,0,0.2,1), opacity 0.5s ease",
-            transform: isOpen ? "translateX(-50%)" : "translateX(calc(-50% + 120%))",
-            opacity: isOpen ? 1 : 0, pointerEvents: "none",
-          }}>
-            <span style={{ fontFamily: "Holimount, Georgia, serif", fontStyle: "italic", fontWeight: 300, fontSize: "1.22em", letterSpacing: "0.02em" }}>Svara</span>
-            {" "}
-            <span style={{ fontStyle: "italic", fontWeight: 300, fontSize: "1.22em", letterSpacing: "0.02em" }}>×</span>
-            {" "}YOU
-          </div>
+
+          {/* <span
+            aria-hidden="true"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: isMobile ? "5px" : "9px",
+              minWidth: 0,
+              color: "var(--color-text-primary)",
+            }}
+          >
+            <span style={{ height: "1px", background: "currentColor", opacity: 0.72, flex: 1 }} />
+            <span style={{ width: "7px", height: "7px", background: "currentColor", clipPath: "polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)", flex: "0 0 auto" }} />
+          </span> */}
         </div>
         <div style={{
           fontFamily: "var(--font-family-primary)",
-          fontSize: isMobile ? 9 : 11, letterSpacing: "0.35em", color: "var(--color-text-primary)",
-          marginTop: 10,
-          textShadow: "0 1px 8px rgba(0,0,0,0.18)",
+          fontSize: "0.75rem",
+          fontWeight: 400,
+          letterSpacing: isMobile ? "0.28em" : "0.38em",
+          color: "var(--color-text-primary)",
+          marginTop: isMobile ? 18 : 22,
           animation: "svaraSubIn 1.2s cubic-bezier(0.2,0.8,0.3,1) 0.3s both",
         }}>WEAR YOUR VOICE</div>
+        <div
+          aria-hidden="true"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr auto 1fr",
+            alignItems: "center",
+            gap: isMobile ? "10px" : "18px",
+            width: isMobile ? "min(78%, 260px)" : "min(32vw, 420px)",
+            margin: isMobile ? "24px auto 18px" : "28px auto 24px",
+            color: "var(--color-text-primary)",
+          }}
+        >
+          <span style={{ height: "1px", background: "currentColor", opacity: 0.55 }} />
+          <span style={{ width: "9px", height: "9px", background: "currentColor", clipPath: "polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)" }} />
+          <span style={{ height: "1px", background: "currentColor", opacity: 0.55 }} />
+        </div>
         <div style={{
-          fontFamily: "var(--font-family-primary)",
-          fontSize: isMobile ? 10 : 12, letterSpacing: "0.25em", color: "var(--color-text-primary)",
-          marginTop: 16,
-          opacity: 0.9,
-          animation: "svaraSubIn 1.2s cubic-bezier(0.2,0.8,0.3,1) 0.45s both",
+          fontFamily: "var(--font-family-accent)",
+          fontSize: "1rem",
+          fontWeight: 400,
+          fontStyle: "italic",
+          color: "var(--color-text-primary)",
+          lineHeight: 1.5,
+          maxWidth: "920px",
+          margin: "0 auto",
+          animation: "svaraSubIn 1.2s cubic-bezier(0.2,0.8,0.3) 0.45s both",
         }}>Tap any item on the box to open that section in the builder.</div>
       </div>
 
@@ -404,12 +477,15 @@ export default function SvaraBox({ onSelectCategory }) {
         position: "relative", flexShrink: 0, zIndex: 10,
           width: "100%",
           maxWidth: isMobile ? 600 : isWide ? 1000 : 640,
-          height: isMobile ? "clamp(520px, 96vw, 600px)" : isWide ? "clamp(620px, 42vw, 760px)" : 520,
+          height: isOpen
+            ? (isMobile ? "clamp(520px, 96vw, 600px)" : isWide ? "clamp(620px, 42vw, 760px)" : 520)
+            : (isMobile ? "clamp(340px, 68vw, 420px)" : isWide ? "clamp(480px, 34vw, 560px)" : 390),
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        paddingBottom: isMobile ? 120 : 0,
+        paddingBottom: isOpen ? (isMobile ? 120 : 0) : 0,
         boxSizing: "border-box",
+        transition: "height 0.65s cubic-bezier(0.16, 1, 0.3, 1)",
       }}>
         {/* Glow bloom */}
         <div style={{
